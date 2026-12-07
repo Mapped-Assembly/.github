@@ -11,8 +11,7 @@ Mapped Assembly builds open-source software for the path from an idea to a physi
 | [OpenForma](https://github.com/Mapped-Assembly/forma-oss) | Turns design requirements into inspectable CAD, wiring, bills of materials, and assembly instructions. |
 | [OpenCAD](https://github.com/Mapped-Assembly/Open-CAD) | Provides a modular toolkit for parametric, programmable, and agent-assisted CAD. |
 | [OpenIndustries](https://github.com/Mapped-Assembly/Open-Industries) | Places hardware in a browser-based 3D workspace for layout, motion, and workflow review. |
-| [CleanRoomOS](https://github.com/Mapped-Assembly/CleanRoomOS) | Demonstrates validated, human-gated planning and evidence workflows for cleanroom sampling. |
-| [nano-tech-harness](https://github.com/Mapped-Assembly/nano-tech-harness) | Explores reproducible molecular visualization and evidence-backed materials research workflows. |
+
 
 ## How the pieces fit
 
