@@ -20,13 +20,13 @@ We build open-source tools to design products, simulate production lines and tes
 
 ## Can 74 parameters land a rocket?
 
-[![A gust knocks the MA–08 rocket off course. The neural pilot steers back onto the ship. The gold outline follows the original commands and misses the pad.](https://raw.githubusercontent.com/Mapped-Assembly/.github/931e807dce080306b243ede4f0d0ee1a51797337/profile/media/ma08.webp)](https://github.com/Mapped-Assembly/.github/raw/931e807dce080306b243ede4f0d0ee1a51797337/profile/ma08/MA-08.zip)
+[![A gust knocks the MA–08 off course. The pilot steers back to the moving ship and settles on four feet. The gold outline misses the pad.](https://raw.githubusercontent.com/Mapped-Assembly/.github/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/media/ma08.webp)](https://github.com/Mapped-Assembly/.github/raw/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/ma08/MA-08.zip)
 
-A gust hits the MA–08 on its way down. The gold outline shows where the rocket goes if it follows the commands from a calm flight. The live pilot reads **six sensors** and adjusts thrust and steering **20 times a second**.
+A gust pushes the MA–08 off course. The gold outline shows where it goes if it sticks to a calm flight’s commands. The neural pilot reads its sensors **20 times a second** and steers back toward the moving ship.
 
-In [200 simulated gust trials](https://github.com/Mapped-Assembly/.github/tree/b414deef05ae367c54030a3b6f6cfc8fecee3a10/profile/ma08#reproduce-the-test), the tiny neural network landed **156 times**. The fixed plan landed **zero**. Both landed every time in calm air.
+[**Download the 3D flight lab**](https://github.com/Mapped-Assembly/.github/raw/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/ma08/MA-08.zip), unzip it and open **MA-08-3D.html**. Drag to orbit. Switch to **Overhead** and try **Late gust** to see what happens when the pilot has less time to recover.
 
-[**Download the flight lab**](https://github.com/Mapped-Assembly/.github/raw/931e807dce080306b243ede4f0d0ee1a51797337/profile/ma08/MA-08.zip), unzip it and open **ma08.html**. Try **Late gust** to see the pilot miss, or press an arrow key to choose when the wind hits. The kit includes the FormaRust CAD model, STEP file and training code.
+FormaRust runs the simulation with MuJoCo. A landing counts only if all four feet settle on deck. In [200 gust trials](https://github.com/Mapped-Assembly/.github/tree/3f49330a8ec4f285fb58757d067fd619dbe24c1e/profile/ma08#reproduce-the-test), the pilot landed **136 times**. The fixed plan missed all 200. In calm air the pilot landed 199 times.
 
 ## Fly the CAD model
 
