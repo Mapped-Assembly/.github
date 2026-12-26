@@ -1,61 +1,59 @@
-# MA–08 landing experiment
+# MA–08 · A neural pilot at sea
 
-[**Download MA-08.zip**](https://github.com/Mapped-Assembly/.github/raw/931e807dce080306b243ede4f0d0ee1a51797337/profile/ma08/MA-08.zip), extract it and open **ma08.html** in a browser. Everything runs locally. Try **Crosswind** and **Late gust** to give the vehicle the same disturbance at 1.8 s and 4.0 s. Choose **Calm**, then use either arrow key to choose your own timing. The simulator pauses at the first contact with deck height.
+[![A gust knocks the MA–08 off course. The pilot steers back to the moving ship and settles on four feet. The gold outline misses the pad.](https://raw.githubusercontent.com/Mapped-Assembly/.github/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/media/ma08.webp)](https://github.com/Mapped-Assembly/.github/raw/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/ma08/MA-08.zip)
 
-[![The MA–08 pilot corrects a crosswind and reaches the landing pad while the fixed plan drifts past it.](https://raw.githubusercontent.com/Mapped-Assembly/.github/931e807dce080306b243ede4f0d0ee1a51797337/profile/media/ma08.webp)](https://github.com/Mapped-Assembly/.github/raw/931e807dce080306b243ede4f0d0ee1a51797337/profile/ma08/MA-08.zip)
+[**Download the lab**](https://github.com/Mapped-Assembly/.github/raw/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/ma08/MA-08.zip), unzip it and open **MA-08-3D.html** in a current browser. All geometry, physics, network weights and rendering dependencies are embedded.
 
-## What does the pilot do?
+- Choose **Crosswind** and watch the rocket lean back toward the moving deck.
+- Switch to **Overhead** and try **Late gust**. The same 0.75 s disturbance arrives at 4 s instead of 1.8 s.
+- Use **Calm** and press an arrow key to choose when and in which direction to disturb the vehicle. The ship’s bow defines the right arrow.
+- Drag to orbit, pinch or scroll to zoom, or double-click to reset. Use **+50 ms** to move through the approach one policy interval at a time.
+- **Save STEP** exports the 22-body FormaRust assembly. **Save run data** captures the current physics frame, task feedback, inputs and scores.
 
-The six inputs are position relative to the center of the moving deck, relative horizontal speed, tilt, angular velocity, height and vertical speed. Eight tanh units and two linear outputs produce thrust per unit mass and a nozzle deflection. This gives (6 + 1) × 8 + (8 + 1) × 2 = **74 trained weights and biases**. The controller runs at 20 Hz. It has no information about when or how hard a gust will hit.
+## What runs each step?
 
-A teacher labels 24,000 synthetic states for imitation learning. It uses a linear quadratic regulator for rotation and lateral motion, and a target descent speed that depends on height. Training is offline. Only the learned pilot commands the live vehicle. Both commands are clipped to the simulated actuator limits.
+The HTML embeds [FormaRust dev at 81b9eb1](https://github.com/Mapped-Assembly/FormaRust/tree/81b9eb19ac4df438eaa4a9f2f12ea5e466c2e05d). Its CAD workbench evaluates the editable design on load. The 3D renderer consumes the resulting body meshes.
 
-The gold outline shows a second copy using the commands from a simultaneous undisturbed copy of the same flight. Both visible vehicles experience the same gust. They receive the same commands up to the disturbance. That isolates the effect of feedback against one open-loop baseline.
+The [FormaRust browser runtime](https://github.com/Mapped-Assembly/FormaRust/blob/81b9eb19ac4df438eaa4a9f2f12ea5e466c2e05d/docs/browser-runtime.md) verifies the machine package and model pin, commands the moving platforms, advances the task and checks physics feedback. A local adapter supplies thrust, lateral gusts, angular damping and engine torque to the free bodies through the external force interface. MuJoCo 4.1.0 integrates position, orientation and velocity and resolves collisions at 120 Hz. The display reads these results.
+
+The adapter in this kit extends the browser host for this experiment. The upstream Rust crates are unmodified. The flight adapter judges landing success separately from the deck motion task. The run file contains both records. The deck task can still be in progress at the end of the landing window.
+
+Three.js 0.180.0 displays the scene using WebGL 2. A software renderer can draw the same triangles when WebGL 2 is unavailable. Append `#software` to the local URL to force this mode.
+
+## A shared 74-parameter policy
+
+An eight-unit network receives six inputs per axis and predicts a nozzle adjustment and thrust command. It runs twice at each 20 Hz decision, once for each horizontal axis. The two evaluations share the same weights. Their steering outputs determine a two-axis nozzle direction, and their thrust commands are averaged.
+
+The inputs are horizontal offset, relative speed, tilt, tilt rate, height and vertical speed. The network was trained by imitation on 24,000 planar states. The same weights are used in 3D without further training. The adapter transforms the commands into forces and moments. The gust timing and direction are hidden from the pilot.
 
 ## Reproduce the test
 
-Select **Run 200 trials**. To check the bundled WebAssembly independently, run the following with Node.js from the extracted directory.
+Select **200 flights** and **Run trials**. The experiment uses three independent vehicle and deck pairs in one physics model. Collision masks prevent the copies from interacting. Each trial starts them in the same state.
 
-```sh
-node flight/verify.cjs ma08.html
-```
+| Controller | Successful landings |
+| --- | ---: |
+| Live feedback under a gust | 136 / 200 |
+| Fixed calm-flight commands under the same gust | 0 / 200 |
+| Live feedback in calm air | 199 / 200 |
 
-The script checks matching calm trajectories at every tick, matching gust exposure, fixed command provenance and diverging actions after the gust. Two regression examples are excluded from the scores. The 200 other trials use xorshift32 with seed 0x4d413038. Each case has a matched calm control.
+The gold outline shows the disturbed vehicle using commands from the simultaneous calm reference. It stops at first contact or deck height to show the miss distance. The fixed plan tests the value of feedback against a single open-loop baseline.
 
-| Test condition | Live feedback | Fixed calm commands |
-| --- | ---: | ---: |
-| Calm air | 200 / 200 | 200 / 200 |
-| One lateral gust | 156 / 200 | 0 / 200 |
+The seeded set uses xorshift32 with seed 0x4d413038. Starting offsets span ±9 m longitudinally and ±7 m transversely. Heights span 36–50 m, with downward speed 10–13 m/s. Each initial horizontal speed is within ±1.5 m/s, each tilt component within ±0.09 rad and each tilt rate within ±0.04 rad/s. The lateral acceleration is 2–5 m/s² for 0.75 s in a random direction, starting 0.6–2.6 s after launch. The example flights and manual interventions are excluded.
 
-Each run starts 36–50 m above the deck, up to 10 m off center, with ±1.5 m/s of relative horizontal velocity, 10–13 m/s downward velocity, ±0.1 rad of tilt and ±0.04 rad/s of angular velocity. A lateral acceleration of 2–5 m/s² acts for 0.75 s in a randomly chosen direction, starting between 0.6 and 2.6 s. These results describe this test distribution. Later disturbances can defeat the pilot.
+All four feet must fit within a 17 m square at contact. First-contact limits are 1 m/s sideways, 2 m/s downward, 5° tilt and 0.16 rad/s rotation. All four feet must then hold deck contact for 36 consecutive steps within 5.5 s while relative speed stays under 0.15 m/s, rotation under 0.06 rad/s and tilt under 2°. The live pilot failed 49 speed checks, seven attitude checks and eight settling checks. These results supersede the planar experiment and use different criteria.
 
-At the first intercept with deck height, the foot span must fit within the 17 m illuminated zone. The thresholds are 1 m/s sideways at the midpoint of the feet, 2 m/s downward at the lowest edge, 5° tilt and 0.16 rad/s rotation. All 44 rejected live approaches exceeded the sideways speed limit. The fixed plan missed the target zone in 199 trials and exceeded the speed limit in one.
+## What is modeled?
 
-## Rebuild the simulator
+The rocket is a six-degree-of-freedom rigid body with fixed mass and inertia, a cylindrical hull collider and four box-shaped contact pads. The engine pivot and pad layout follow the CAD model. The ship uses a flat collision deck on a servo-driven slide. It accelerates toward 2 m/s. Waves, wake, exhaust, painted surfaces and deck equipment are visual details. The experiment omits hydrodynamics, aerodynamic flow, fuel depletion, leg flex and structural damage. It is a simulation example with no hardware validation.
 
-Install the Rust wasm32-unknown-unknown target. The build uses the standard library, the included weights and geometry. It was tested with rustc 1.101.0 and Python 3. No network is needed once the compiler and target are installed.
+## Rebuild the experiment
 
-```sh
-python3 flight/build.py
-node flight/verify.cjs ma08.html
-```
+Run `python3 build.py` in the extracted kit. It reads the bundled WebAssembly and vendor code from the supplied HTML and rebuilds the model, configuration pins, host adapter and presentation from source. Keep the original HTML in place for this step. The only Python build dependency is the standard library.
 
-To refit the model, use Python with NumPy 2.3.5, SciPy 1.17.0 and scikit-learn 1.8.0. Run the following before rebuilding. Numerical optimizer results can vary between systems.
+For a full upstream build, use the pinned [FormaRust browser instructions](https://github.com/Mapped-Assembly/FormaRust/blob/81b9eb19ac4df438eaa4a9f2f12ea5e466c2e05d/docs/browser-runtime.md). Place the two generated files forma_wasm.js and forma_wasm_bg.wasm in fr alongside integration-state.js. Use the single-threaded distribution of @mujoco/mujoco 4.1.0 for mj/mujoco.js and mj/mujoco.wasm. The two Three.js module builds belong in vendor. Third-party notices are included in the HTML and archive.
 
-```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 flight/train.py
-```
+For the geometry, copy flight/ma08.rs to crates/forma-core/src/bin/ma08.rs in that FormaRust checkout and run `cargo run -p forma-core --bin ma08 -- ma08-output`. The folder contains STEP, the editable load command and measured geometry. Replace the matching files in flight before rebuilding. The collision proxy shapes target this airframe and must be reviewed for a changed design.
 
-## Rebuild the geometry
+To check the offline build, install Python Playwright and its Chromium browser, then run `python3 verify.py`. You can also set `CHROMIUM` to a compatible executable. The test disconnects the page from the network, checks the FormaRust clock and poses, verifies the two example outcomes and reruns all 200 trials.
 
-The 22-body concept was made with the [FormaRust workbench](https://github.com/Mapped-Assembly/FormaRust/tree/81b9eb19ac4df438eaa4a9f2f12ea5e466c2e05d/crates/forma-core/src/workbench). Use that revision and copy flight/cad/ma08.rs to crates/forma-core/src/bin/ma08.rs in the FormaRust checkout. From the checkout run the following.
-
-```sh
-cargo run -p forma-core --bin ma08 -- ma08-output
-```
-
-The output includes an editable workbench load command, a STEP assembly in millimeters and projected silhouettes in meters. Copy ma08.json into flight/cad and rebuild to use the new projections. The integrator uses the engine pivot and outer edge of the landing feet. The visual proportions, trim and pilot training target the supplied vehicle.
-
-## Scope
-
-A custom Rust integrator advances planar motion at 120 Hz in the rest frame of a ship travelling at constant velocity. It models gravity, thrust, torque, angular damping and a lateral disturbance. Mass distribution is assumed. The camera, exhaust, background ocean and vessel are illustrations. No wave motion, post-contact balance, structural loading, drag model or flight hardware is evaluated. A pass means that the simulated first-contact limits were met.
+The original training script uses NumPy 2.3.5, SciPy 1.17.0 and scikit-learn 1.8.0. To refit, run `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 flight/train.py` before rebuilding. Numerical optimization can vary by platform. The original weights and per-trial results are included.
