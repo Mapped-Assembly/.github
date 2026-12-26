@@ -22,15 +22,17 @@ Engage all four supports and the same six-tonne truck crosses in **11.43 seconds
 
 [**Download the crossing lab**](https://github.com/Mapped-Assembly/.github/raw/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing/MA-09-Crossing.zip) · [See all nine test results](https://github.com/Mapped-Assembly/.github/tree/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing#try-the-crossing)
 
-_Both labs run offline. Unzip each download and open the HTML file._
+## Is the heater broken, or is it the tester?
 
-## From one stitch pattern to 1,000 heaters
+[![Follow insert T03 from the fabric roll through braid placement, terminal bonding and a two-probe test. The gripper separates it from seven good inserts.](https://raw.githubusercontent.com/Mapped-Assembly/.github/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/media/textile.webp)](https://github.com/Mapped-Assembly/.github/raw/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/textile/T01-Heater.zip)
 
-[![The line cuts fabric, stitches a heating element and tests it. Panels back up when the tester stops.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d4b4fe1278273103c1cc9b0e7f30f0fe652a0fb2/profile/media/heater-line.webp)](https://isayahc.github.io/#manufacturing)
+Follow **T03**. The line cuts the fabric, bonds **853.92 mm** of conductive braid and presses a terminal onto each end. Both probes make contact, but no current flows. The gripper puts T03 in the red tray. **Seven heaters pass. One is quarantined.**
 
-FormaRust measures **853.92 mm** of conductive yarn in [one heated vest insert](https://github.com/isayahc/isayahc.github.io/tree/5574b1ad35245f37922d6993127056e22262d090/textile/engine). The vest simulation uses that length to calculate resistance. The [production planner](https://github.com/isayahc/isayahc.github.io/blob/5574b1ad35245f37922d6993127056e22262d090/exhibits/factory/engine/build.rs) reserves yarn from the same measurement. For 1,000 heaters, that’s **853.92 metres** before waste.
+Now raise the right probe by **4 mm** on an intact heater. FormaRust holds the line because the probe missed its terminal. Reseat it and run the test again. **7.90 Ω. All eight pass.**
 
-[**Cut the thread**](https://isayahc.github.io/projects/thermal-vest.html) and one panel cools. [**Stop the tester**](https://isayahc.github.io/#manufacturing) and the line backs up.
+[**Download the heater lab**](https://github.com/Mapped-Assembly/.github/raw/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/textile/T01-Heater.zip) · [Inspect the production steps](https://github.com/Mapped-Assembly/.github/tree/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/textile#what-each-operation-must-prove) · [Try the heated vest](https://isayahc.github.io/projects/thermal-vest.html)
+
+_All three labs run offline. Unzip each download and open the HTML file._
 
 ## Build with FormaRust
 
