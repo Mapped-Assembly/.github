@@ -4,15 +4,22 @@ We build open-source tools for machine design, physics simulation, and embodied 
 
 [**FormaRust**](https://github.com/Mapped-Assembly/FormaRust) is our shared Rust runtime. It manages scene edits and runs MuJoCo simulations natively and [in the browser via WebAssembly](https://github.com/Mapped-Assembly/FormaRust/blob/main/docs/browser-runtime.md).
 
-[![Exploded view of OpenCAD’s M90 brushless motor showing the shaft, rotor, windings, and housing](https://raw.githubusercontent.com/Mapped-Assembly/OpenCAD/main/docs/m90/assets/M90.webp)](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.stl)
+| [Stock a shelf](https://github.com/Mapped-Assembly/OpenIndustries/tree/main/benchmarks/native-render/so101/json/unpack-to-storefront) | [Run a field lab](https://github.com/Mapped-Assembly/OpenIndustries/tree/main/benchmarks/field-lab) |
+| :---: | :---: |
+| [![A simulated SO-101 arm lifts a box from an open carton and places it on a shelf](https://raw.githubusercontent.com/Mapped-Assembly/OpenIndustries/main/benchmarks/native-render/so101/json/unpack-to-storefront/unpack-to-storefront.gif)](https://github.com/Mapped-Assembly/OpenIndustries/tree/main/benchmarks/native-render/so101/json/unpack-to-storefront) | [![Orbit around a field lab with workstations, a water tank, and solar panels](https://raw.githubusercontent.com/Mapped-Assembly/OpenIndustries/main/benchmarks/native-render/field-lab-orbit.gif)](https://github.com/Mapped-Assembly/OpenIndustries/tree/main/benchmarks/field-lab) |
+| MuJoCo checks that both fingers touch the box and the shelf supports it after release. | A missed delivery cuts the lab’s simulated output from [24 jobs to 12](https://github.com/Mapped-Assembly/OpenIndustries/blob/main/benchmarks/field-lab/expected/results.json) in one shift. |
 
-**[View the M90 in 3D](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.stl)** · [Python source](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/motor.py) · [STEP file](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.step?raw=true)
+## Which grip holds?
+
+[![Three recorded FormaRust runs show the same robot lifting a blue block with different grip controllers](https://raw.githubusercontent.com/Mapped-Assembly/FormaRust/main/evidence/embodied-p5.3-v3/media/reference-5105-comparison.gif)](https://github.com/Mapped-Assembly/FormaRust/blob/main/evidence/embodied-p5.3-v3/report.md)
+
+All three controllers lift the blue block. Only **V1 and V3** pass the hold check. The middle replay freezes at its last recorded pose when V2 triggers a simulation fault. [Compare the measurements across 21 grasp tests](https://github.com/Mapped-Assembly/FormaRust/blob/main/evidence/embodied-p5.3-v3/report.md).
 
 ## Try an experiment
 
 - **Design a part offline.** [Build Forma Studio from `dev`](https://github.com/Mapped-Assembly/FormaRust/blob/dev/docs/studio.md#build-the-html-from-dev). Open the standalone HTML file, change the bore of a V pulley in the part library, and export it as STEP. No AI model is required.
-- **Test a robot’s grip.** In the [SO-101 simulation](https://github.com/Mapped-Assembly/OpenIndustries/tree/main/benchmarks/native-render/so101), a scripted controller picks up a can and sets it in a tray. With contact disabled on both finger pads, the simulation reports a failed grasp at 3.5 seconds.
 - **Test how an agent adapts.** The [three-machine benchmark](https://github.com/Mapped-Assembly/FormaRust/tree/main/fixtures/e2e) remaps the controls before the third job. The agent completed all 45 simulated jobs across [nine sessions](https://github.com/Mapped-Assembly/FormaRust/blob/main/fixtures/e2e/results.csv). Native replay verified 248 commands.
+- **Inspect a motor assembly.** [View the M90 in 3D](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.stl) · [Python source](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/motor.py) · [STEP file](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.step?raw=true)
 
 ## Repositories
 
