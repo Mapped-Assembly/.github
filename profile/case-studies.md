@@ -1,103 +1,42 @@
-# Mapped Assembly case studies
+# Checking a hydraulic pump replacement
 
-[Instrument housing](#instrument-housing) follows a mechanical design through CAD, physics, and offline replay. [Field lab](#field-lab) uses a separate model to ask how equipment and supplies limit a shift.
+A fixture needs 100 cm³ of oil to move its clamp into position before the next operation. The drive turns at 1,450 rpm and the move has five seconds. **Can a smaller-displacement pump keep up?**
 
-## Instrument housing
+This is a worked example with a real pump family and an assumed clamp duty. It covers the approach stroke. A separate analysis would be needed for clamping force and pressure buildup.
 
-**Can the same design survive a change of runtime, and can the simulation detect a change of load?**
+[![Exploded illustration of the PR4 reconstruction](pr4-exploded.webp)](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/crates/forma-core/src/guided/cad/radial/pump.rs)
 
-[![Exploded STEP solids, assembled housing and rotary inspection sequence](housing.svg)](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/assembly.step)
+## Check the mounting interfaces
 
-### Build the assembly
+The [Bosch Rexroth PR4 series 1X catalog](https://www.pressoil.it/share/download/050054400-1548673128bosch-rexroth-pr4-1-pump-pompa-ra11260.pdf#page=6) gives a common installation drawing for the single-pressure-port configuration. We used the keyed-shaft version of the [0.63 cm³/rev pump, R900345609](https://buyrexroth.com/product/R900345609), as the CAD reference.
 
-The [brief](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/brief.txt) places three attachments on a solid aluminum base. FormaRust records the [design decisions](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/source.json) and [face constraints](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/frame.json). The [physics exporter](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/crates/forma-service/src/guided/frame/physics.rs) rebuilds the geometry and rejects a part or assembly whose STEP bytes differ from the design record.
+[FormaRust’s model](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/crates/forma-core/src/guided/cad/radial/pump.rs) reproduces the nominal 50 mm pilot, 14 mm shaft, and 63 mm mounting bolt circle. The illustration separates the components for visibility. The internal geometry is approximate. The model omits galleries, check valves, threads, and fit tolerances. Matching these three dimensions alone cannot establish interchangeability.
 
-| Part | Local dimensions (mm) | Feature | Solid volume (mm³) | Nominal mass (g) |
-| --- | --- | --- | ---: | ---: |
-| [Aluminum base](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/001-base.step) | 100 × 80 × 60 | Solid stock | 480,000 | 1,296.00 |
-| [Steel lid](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/002-lid.step) | 90 × 70 × 5 | 45 × 35 pocket, 1.25 deep | 29,531.25 | 231.82 |
-| [Brass panel](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/003-panel.step) | 40 × 50 × 4 | 20 × 25 opening | 6,000 | 51.00 |
-| [Nylon cover](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/004-cover.step) | 70 × 40 × 6 | 35 × 20 pocket, 1.5 deep | 15,750 | 18.11 |
+## Follow one turn of the shaft
 
-[Download the assembled STEP file](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/guided-constraints/assembly.step?raw=true). The drawing projects its four solids. The left view separates the pieces for inspection.
+The orange eccentric rotates off the shaft centerline. Its outer ring pushes each piston outward in turn. Springs keep the three shoes against the ring as it rotates away. The [Forma Studio experiment](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/docs/pr4.md) drives just the shaft in MuJoCo and sums the outward piston travel multiplied by piston area.
 
-### Turn the geometry into a test
+The [recorded offline run](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/evidence/studio/pr4.json) measured **0.630509 cm³ per revolution** over 1,447 complete turns after excluding the start and end turns. The throw was calibrated to the catalog displacement, so this checks the mechanism and the integration method. The browser and native STEP files matched byte for byte. The geometry test checked 40 solids at the home pose and sampled the rotation at 30° intervals.
 
-FormaRust uses the remaining material after each cut to build the collision and inertia model. The assumed densities are 2,700, 7,850, 8,500, and 1,150 kg/m³ in table order. An independent OpenCascade integration of the STEP solids gives **1.59693 kg** and **0.00222244 kg·m²** about the vertical axis through the base center. Both match the [recorded simulation run](https://github.com/Mapped-Assembly/FormaRust/actions/runs/51887492210/job/160420932484) to the precision shown.
+[Build and inspect the model](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/docs/pr4.md#reproduce) on the tested FormaRust development revision. Switch between the housing, cutaway, and drive views, or export the assembled STEP.
 
-The ideal spindle targets −60°, 0°, +75°, then 0°, with a 200 ms hold at each target. The [test](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/scripts/html/verify_cad.py) runs an uninterrupted reference and then changes one condition at a time.
+## Check the deadline
 
-| Test | What happened |
-| --- | --- |
-| Resume offline | Rust paused at tick 1,232 and the native process stopped. Fresh Chromium sessions opened the standalone HTML offline and saved at ticks 1,262 and 1,462. Rust reimported the last file and finished at tick 2,814. All four completion records and final feedback matched the reference. |
-| Apply 0.1 N·m during inspection | The loaded run faulted. Only the first move had a completion record. |
-| Replace the brass panel with invalid STEP data | The exporter rejected the mismatch before creating the simulation package. |
+![The two ideal clamp strokes stop at the five-second mark](clamp.svg)
 
-This test treats all parts as one rigid assembly. It measures simulated motion and state continuity. It cannot establish fastener strength, manufacturing tolerances, or a safe operating torque.
+The clamp comparison uses [catalog displacements](https://www.pressoil.it/share/download/050054400-1548673128bosch-rexroth-pr4-1-pump-pompa-ra11260.pdf#page=4) for both sizes. Only the 0.63 model went through the mechanical simulation. For a constant-speed drive feeding one cylinder, ideal stroke time in seconds is **60 × volume ÷ (displacement × rpm)**.
 
-### Reproduce the housing test
+| Pump displacement | Ideal flow | Time for 100 cm³ | Position at 5 seconds |
+| --- | ---: | ---: | ---: |
+| 1.00 cm³/rev | 1.450 L/min | 4.14 s | At the stop |
+| 0.63 cm³/rev | 0.9135 L/min | 6.57 s | 76.1% of travel |
 
-Use [FormaRust at the tested revision](https://github.com/Mapped-Assembly/FormaRust/tree/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679) from `dev`. Follow the Linux [build and browser setup](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/.github/workflows/execution.yml) through the Playwright installation, keeping the MuJoCo library directory on `LD_LIBRARY_PATH`. From the checkout root, run the verifier against the committed design files. No new model inference is needed.
+The smaller pump falls **23.875 cm³ short**. The larger one clears this timing screen, but its pressure rating differs. Neither the mount check nor the ideal flow calculation qualifies a replacement for service.
 
-```sh
-python scripts/html/verify_cad.py target/cad-roundtrip
-```
+## Change the job
 
-Inspect `cad-roundtrip.json` for the saved ticks, response to torque, and reference results. Open `Rotary-r0.html` in Chromium to continue from the first pause. With the optional OCP bindings installed, add `--step` to check the exported solids independently. To start from a new brief, follow the [guided CAD instructions](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/scripts/html/README.md#generate-physics-from-guided-cad).
+[Download the standalone comparison](https://github.com/Mapped-Assembly/.github/raw/refs/heads/main/profile/compare.html) and open it in a browser. Leave the speed and deadline unchanged, then reduce the volume to 75 cm³. The smaller pump now needs 4.93 seconds. That leaves about 0.07 seconds of ideal margin, which even small losses could consume.
 
-## Field lab
-
-**Can a lab complete 24 jobs in an eight-hour shift if the 11 a.m. delivery never arrives?**
-
-[![Camera orbit around the modeled field lab](https://raw.githubusercontent.com/Mapped-Assembly/OpenIndustries/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/native-render/field-lab-orbit.gif)](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/README.md)
-
-### Connect equipment to work
-
-1. **Define the equipment.** The [hand-authored Form project](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/fixtures/field-lab-pipette.form.json) lists the gantry, carriage, camera, and bill of materials. The [STEP model](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/fixtures/field-lab-pipette.step) is available for geometry review.
-2. **Check the motion.** The [OpenCAD exporter](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/export-motion.py) samples the transfer at 97 positions over 24 seconds. The [recorded checks](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/fixtures/pipette-motion.json) pass travel and alignment and detect a deliberately blocked path. Parts of the frame and equipment lack collision coverage, so full clearance remains unchecked.
-3. **Run the shift.** OpenIndustries places the machine in the [3D lab](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/fixtures/field-lab.oi.json). Its [runtime viewer](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/docs/architecture/field-lab-scene.md) maps job progress to the sampled motion. A paused job holds its pose. The orbit above shows the layout.
-
-### Find the next constraint
-
-The [resource model](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/simulate.mjs) admits one job per 15-minute slot. Six jobs arrive every two hours. Each uses two tips, one kit, 0.35 L of water, and 12 Wh. The comparison below keeps the baseline power assumptions fixed. The final two rows are additional runs using the same simulator with different opening stock.
-
-| Scenario | Tips | Kits | Water at start | Jobs finished | Water at close |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Scheduled delivery | 24 | 12 | 8 L | 24 | 6 L |
-| Missed delivery | 24 | 12 | 8 L | 12 | 2.2 L |
-| Missed delivery, extra supplies | 48 | 24 | 8 L | 18 | 0.1 L |
-| Missed delivery, extra supplies and water | 48 | 24 | 10.5 L | 24 | 0.5 L |
-
-**Why 10.5 L?** The 24 jobs consume 8.4 L. Housekeeping uses 1.6 L over eight hours. Starting with 10.5 L leaves 0.5 L at closing. The lab finishes with no spare tips or kits, so a second missed delivery would need a separate plan.
-
-### Reproduce the shift comparison
-
-Run this in Bash or WSL with Git and Node.js 22 or newer. The numerical comparison uses only Node built-ins. It checks the [six reference scenarios](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/benchmarks/field-lab/expected/results.json) before testing the two extra stock levels.
-
-```sh
-git clone --filter=blob:none --no-checkout https://github.com/Mapped-Assembly/OpenIndustries.git lab-study
-cd lab-study
-git checkout 3888c0de1d32bbecbdf1601682d0e5403938d673 -- benchmarks/field-lab
-node --input-type=module <<'JS'
-import assert from 'node:assert/strict'
-import {benchmark, simulate} from './benchmarks/field-lab/simulate.mjs'
-
-const {results} = benchmark()
-const stocked = {deliveryMinute: null, tips: 48, kits: 24}
-const runs = [
-  results.find(r => r.id === 'baseline'),
-  results.find(r => r.id === 'missed_delivery'),
-  {id: 'extra_stock', ...simulate(stocked)},
-  {id: 'extra_stock_and_water', ...simulate({...stocked, waterL: 10.5})}
-]
-assert.deepEqual(runs.map(r => r.processed), [24, 12, 18, 24])
-assert.deepEqual(runs.map(r => r.remaining.waterL), [6, 2.2, 0.1, 0.5])
-console.table(runs.map(r => ({
-  scenario: r.id, jobs: r.processed, waterLeftL: r.remaining.waterL
-})))
-JS
-```
-
-For the separate [3D viewer and durable replay](https://github.com/Mapped-Assembly/OpenIndustries/blob/3888c0de1d32bbecbdf1601682d0e5403938d673/docs/architecture/field-lab-scene.md), use a full checkout. The counts above come from resource accounting. They describe a fictional shift and do not measure liquid handling, analytical quality, or real lab throughput.
+The cross-section shows the smaller pump in slow motion. The cylinders show ideal travel against the clock. The calculator runs locally and uses no network services or model weights.
 
 [Back to Mapped Assembly](https://github.com/Mapped-Assembly)
