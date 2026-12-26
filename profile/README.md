@@ -1,35 +1,39 @@
 # Mapped Assembly
 
-**You can download a design. You can’t download the factory that made it.**
+**What would it take to make this here?**
 
-One discontinued part can stop a production line. A shop across town might be able to build a substitute. How do you find out before spending weeks on tooling and prototypes?
+We build open-source software for designing products and simulating the factories that make them. For this heated vest, we use **one stitch pattern** to predict power draw and plan how much thread to buy.
 
-Mapped Assembly builds open-source engineering software to help people make and repair machines with the tools, materials, and skills available locally.
+[![A thermal vest beside its fabric layers. A broken thread shuts off one chest heater.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d4b4fe1278273103c1cc9b0e7f30f0fe652a0fb2/profile/media/thermal-vest.webp)](https://isayahc.github.io/projects/thermal-vest.html)
 
-Our goal is to start with the job and work backward from the forces, motion, and precision it requires. Two shops with different equipment and budgets should be able to **pass the same performance test with different bills of materials.**
+**[Cut a thread in the T–01 heated vest](https://isayahc.github.io/projects/thermal-vest.html).** One panel cools while the other two stay warm. Choose **Layers** and **Isolate heater** to find the break, or download the inserts as STEP files.
 
-## From a single part to a full shift
+## Now make a hundred of them
 
-[![Exploded view of the PR4 radial piston pump with the three piston assemblies around the orange eccentric, the mounting flange and the keyed shaft](https://raw.githubusercontent.com/Mapped-Assembly/.github/main/profile/pr4-exploded.webp)](https://github.com/Mapped-Assembly/.github/blob/main/profile/case-studies.md)
+[![The line cuts fabric, stitches a heating element and tests it. Panels back up when the tester stops.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d4b4fe1278273103c1cc9b0e7f30f0fe652a0fb2/profile/media/heater-line.webp)](https://isayahc.github.io/#manufacturing)
 
-**Can a replacement pump keep up?** Two pumps share a mounting pattern. In our example, a [hydraulic clamp](https://github.com/Mapped-Assembly/.github/blob/main/profile/case-studies.md) has five seconds to close. At 1,450 rpm, one pump needs **4.14 seconds**. The smaller one needs **6.57 seconds** even with zero losses. We can rule it out before placing an order.
+**[Stop the electrical tester](https://isayahc.github.io/#manufacturing).** Two panels queue up. The sewing machine has nowhere to put the next one. Restart the tester and watch the line recover.
 
-We rebuilt the smaller pump from the manufacturer’s drawing and [simulated all three pistons in FormaRust](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/docs/pr4.md#reproduce). The times come from catalog displacement and an assumed clamp stroke. [Download the comparison and change the stroke](https://github.com/Mapped-Assembly/.github/raw/refs/heads/main/profile/compare.html).
+[FormaRust](https://github.com/Mapped-Assembly/FormaRust) measures the thread path in the [heater design](https://github.com/isayahc/isayahc.github.io/tree/master/textile/engine). The vest simulation uses that length to calculate resistance. The [production planner](https://github.com/isayahc/isayahc.github.io/blob/master/exhibits/factory/engine/build.rs) uses it to reserve yarn for each panel.
 
-**Can an AI operator recover when a control changes?** In [nine runs across three simulated machines](https://github.com/Mapped-Assembly/FormaRust/tree/main/fixtures/e2e), we reassigned a control without warning before the third job. The agent finished **45 of 45 jobs** on those layouts. We verified all 248 commands by replaying them.
+**Could your shop get the same heat from a locally available yarn?** Our goal is for shops with different equipment and suppliers to pass the same performance test. [Help us compare the simulation with a real sample](https://www.linkedin.com/in/isayahc/).
 
-**What happens if the 11 a.m. delivery never arrives?** Our [OpenIndustries field lab simulation](https://github.com/Mapped-Assembly/.github/blob/main/profile/field-lab.md) finishes **12 of 24 jobs**. Extra kits and tips get it to 18, when water becomes the bottleneck. Add 2.5 liters to that stock and the lab finishes all 24.
+## Give a robot a wrist camera
 
-## Why this work is open
+[![A simulated sorting arm picks out a red part. Its wrist camera shows what the detector sees.](https://raw.githubusercontent.com/Mapped-Assembly/OpenForma/40f5c6b0c957fb008830620c356f3dcd73faa2c0/examples/sg90-library-arm/sg90-vision-review.gif)](https://github.com/Mapped-Assembly/OpenForma/tree/main/examples/sg90-library-arm)
 
-If one shop discovers why a substitute fails, the next shop should be able to learn from it. Open models let a machinist challenge a tolerance, a researcher replace an assumption with a measurement, and a developer turn that finding into a repeatable test.
+The [OpenForma sorter](https://github.com/Mapped-Assembly/OpenForma/tree/main/examples/sg90-library-arm) finds the red part in the simulated camera image and follows a programmed path to pick it up. Try a [second arm](https://isayahc.github.io/#verification) and raise its release point by 5 mm. With the part still in the air, the gripper refuses to let go.
 
-That knowledge can guide investment, too. If several shops can make a part but none can verify its tolerances, a shared inspection lab could let them fill orders they currently turn away.
+## Fly the CAD model
 
-## Work with us
+[![The MA–07 mining drone flies between asteroids in Space Miner.](https://raw.githubusercontent.com/isayahc/isayahc.github.io/d388b9e4a41202c8671feec59d2cc9aa4e0f5116/lunar/landscape.webp)](https://isayahc.github.io/#lunar)
 
-- **Shops and labs** — [Propose a public test case](https://github.com/Mapped-Assembly/.github/issues/new?title=Manufacturing%20challenge%20%E2%80%94%20&body=Please%20share%20only%20information%20suitable%20for%20a%20public%20issue.%0A%0A**What%20does%20the%20machine%20need%20to%20do%3F**%0A%0A**What%20part%2C%20material%2C%20tool%2C%20or%20process%20is%20unavailable%3F**%0A%0A**What%20can%20you%20source%20or%20make%20locally%3F**%0A%0A**What%20result%20would%20count%20as%20success%3F**%0AInclude%20units%20and%20any%20measured%20baseline%2C%20if%20available.%0A). Tell us what’s unavailable, what you have on hand, and what a substitute must do.
-- **Partners** — [Talk with Isayah](https://www.linkedin.com/in/isayahc/) about testing a prediction against real equipment. [Could a better bearing help a machine make its next batch of bearings more precisely?](https://github.com/Mapped-Assembly/FormaRust/issues/235)
-- **Contributors** — [Document a recycling machine](https://github.com/Mapped-Assembly/FormaRust/issues/200) or [help design a robotic repair test](https://github.com/Mapped-Assembly/FormaRust/issues/247).
+[Take the MA–07 apart](https://isayahc.github.io/#build), inspect a thruster, then [take over from autopilot](https://isayahc.github.io/#lunar). FormaRust generates the STEP parts and the shapes you see in flight from the same design.
 
-[OpenForma](https://github.com/Mapped-Assembly/OpenForma) · [OpenCAD](https://github.com/Mapped-Assembly/OpenCAD) · [FormaRust](https://github.com/Mapped-Assembly/FormaRust) · [OpenIndustries](https://github.com/Mapped-Assembly/OpenIndustries)
+[Compare AI players](https://isayahc.github.io/#agents) · [Test an AI machine operator](https://github.com/Mapped-Assembly/FormaRust/tree/main/fixtures/e2e) · [Plan for a missed lab delivery](https://github.com/Mapped-Assembly/.github/blob/main/profile/field-lab.md) · [Check a pump replacement](https://github.com/Mapped-Assembly/.github/blob/main/profile/case-studies.md)
+
+## Bring a manufacturing problem
+
+[Propose a public test case](https://github.com/Mapped-Assembly/.github/issues/new?title=Manufacturing%20challenge%20%E2%80%94%20&body=Please%20share%20only%20information%20suitable%20for%20a%20public%20issue.%0A%0A**What%20does%20the%20machine%20need%20to%20do%3F**%0A%0A**What%20part%2C%20material%2C%20tool%2C%20or%20process%20is%20unavailable%3F**%0A%0A**What%20can%20you%20source%20or%20make%20locally%3F**%0A%0A**What%20result%20would%20count%20as%20success%3F**%0AInclude%20units%20and%20any%20measured%20baseline%2C%20if%20available.%0A) with what you need to make, what you have on hand, and how you’ll know it works. To contribute, [change the heater pattern](https://github.com/isayahc/isayahc.github.io/blob/master/textile/engine/src/bin/pads.rs) and check how much thread the line requests.
+
+[FormaRust](https://github.com/Mapped-Assembly/FormaRust) · [OpenForma](https://github.com/Mapped-Assembly/OpenForma) · [OpenCAD](https://github.com/Mapped-Assembly/OpenCAD) · [OpenIndustries](https://github.com/Mapped-Assembly/OpenIndustries) · [NanotechHarness](https://github.com/Mapped-Assembly/NanotechHarness) · [CleanRoomOS](https://github.com/Mapped-Assembly/CleanRoomOS)
