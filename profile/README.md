@@ -2,7 +2,7 @@
 
 **What would it take to make this here?**
 
-We build open-source software for designing products and simulating the factories that make them. For this heated vest, we use **one stitch pattern** to predict power draw and plan how much thread to buy.
+We build open-source tools to design products, simulate production lines and test how robots respond when work gets interrupted. For this heated vest, we use **one stitch pattern** to predict power draw and plan how much thread to buy.
 
 [![A thermal vest beside its fabric layers. A broken thread shuts off one chest heater.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d4b4fe1278273103c1cc9b0e7f30f0fe652a0fb2/profile/media/thermal-vest.webp)](https://isayahc.github.io/projects/thermal-vest.html)
 
@@ -18,11 +18,15 @@ We build open-source software for designing products and simulating the factorie
 
 **Could your shop get the same heat from a locally available yarn?** Our goal is for shops with different equipment and suppliers to pass the same performance test. [Help us compare the simulation with a real sample](https://www.linkedin.com/in/isayahc/).
 
-## Give a robot a wrist camera
+## Can the robots finish the shelter?
 
-[![A simulated sorting arm picks out a red part. Its wrist camera shows what the detector sees.](https://raw.githubusercontent.com/Mapped-Assembly/OpenForma/40f5c6b0c957fb008830620c356f3dcd73faa2c0/examples/sg90-library-arm/sg90-vision-review.gif)](https://github.com/Mapped-Assembly/OpenForma/tree/main/examples/sg90-library-arm)
+[![Red robots block a lane with two crates. At 300 mm Blue holds. At 395 mm Blue clears the way and three builders unfold and anchor a shelter.](https://raw.githubusercontent.com/Mapped-Assembly/.github/32914d9c116d6ea818e47023d44abde03616b9d8/profile/media/robot-teams.webp)](https://github.com/Mapped-Assembly/.github/blob/32914d9c116d6ea818e47023d44abde03616b9d8/profile/robot-teams.html)
 
-The [OpenForma sorter](https://github.com/Mapped-Assembly/OpenForma/tree/main/examples/sg90-library-arm) finds the red part in the simulated camera image and follows a programmed path to pick it up. Try a [second arm](https://isayahc.github.io/#verification) and raise its release point by 5 mm. With the part still in the air, the gripper refuses to let go.
+Red pushes two crates into the gold builder’s path, about **360 mm** from Blue. With **300 mm** of sensor range, Blue misses both crates and the build stalls. At **395 mm**, Blue clears the lane. The builders unfold and anchor the shelter, then a jack tests the frame.
+
+In this [FormaRust experiment with embodied agents](https://github.com/Mapped-Assembly/FormaRust/tree/f6f4a1a0580b0371466d05b6222d65c99eb4f354/fixtures/teams#private-team-decisions-p18), Red and Blue each control two robots using the same [decision rules](https://github.com/Mapped-Assembly/FormaRust/blob/f6f4a1a0580b0371466d05b6222d65c99eb4f354/scripts/team_policy.py). Only Blue’s sensor range changes between runs.
+
+[**Get the interactive replay**](https://github.com/Mapped-Assembly/.github/blob/32914d9c116d6ea818e47023d44abde03616b9d8/profile/robot-teams.html) · Choose **Download raw file**, open the HTML and select **Return trip** to see why Blue switches from pushing both crates to moving one at a time.
 
 ## Fly the CAD model
 
