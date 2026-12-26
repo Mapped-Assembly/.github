@@ -12,15 +12,17 @@ The pilot has **74 learned parameters** and adjusts thrust and steering 20 times
 
 A landing counts only when all four feet settle on deck. The pilot landed **136 times in 200 trials**. The fixed plan landed **zero**. Switch to **Late gust** to see the pilot fail the tilt check.
 
-## Can you catch one weak spring?
+## The bridge looks level. Then six tonnes roll onto it.
 
-[![Eight rotating cams drive 96 spring-loaded followers. The shaft angle and contact count come from the FormaRust simulation.](https://raw.githubusercontent.com/Mapped-Assembly/.github/828ed0c9f0d4f4ef7bb875dfcb072e1777bd9c1b/profile/media/radial-drive.webp)](https://github.com/Mapped-Assembly/.github/raw/828ed0c9f0d4f4ef7bb875dfcb072e1777bd9c1b/profile/radial/FormaRust-Radial.zip)
+[![With only the far side supported, a rescue truck gets stuck as the near half of a drawbridge tips down. With all four supports in place, the same truck drives across.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/media/crossing.webp)](https://github.com/Mapped-Assembly/.github/raw/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing/MA-09-Crossing.zip)
 
-A single shaft turns eight cams. FormaRust checks all 96 spring-loaded followers **1,000 times a second**.
+Leave the entry supports retracted. **A two-tonne truck gets across. A six-tonne truck gets stuck.** Under the heavier truck, the near half of the bridge drops until the front wheels face a 1.5-metre step.
 
-[**Download the radial drive**](https://github.com/Mapped-Assembly/.github/raw/828ed0c9f0d4f4ef7bb875dfcb072e1777bd9c1b/profile/radial/FormaRust-Radial.zip) and [weaken one spring](https://github.com/Mapped-Assembly/.github/tree/828ed0c9f0d4f4ef7bb875dfcb072e1777bd9c1b/profile/radial#find-the-first-bad-millisecond). At **363 ms**, one follower slips **0.104 mm** away from its cam. That crosses the 0.10 mm limit and FormaRust stops the test. Inspect the part or export all 305 solids as STEP.
+Engage all four supports and the same six-tonne truck crosses in **11.43 seconds**. FormaRust drives the wheels and checks that all four tires carry weight on the far road. MuJoCo computes the contacts at 240 Hz.
 
-_Both labs run offline. Unzip the download and open the HTML file. The radial drive requires WebGL 2._
+[**Download the crossing lab**](https://github.com/Mapped-Assembly/.github/raw/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing/MA-09-Crossing.zip) · [See all nine test results](https://github.com/Mapped-Assembly/.github/tree/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing#try-the-crossing)
+
+_Both labs run offline. Unzip each download and open the HTML file._
 
 ## From one stitch pattern to 1,000 heaters
 
