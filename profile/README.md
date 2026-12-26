@@ -2,7 +2,7 @@
 
 **What would it take to make this here?**
 
-We build open-source tools to design products, simulate production lines and test how robots respond when work gets interrupted. For this heated vest, we use **one stitch pattern** to predict power draw and plan how much thread to buy.
+We build open-source tools to design products, simulate production lines and test the agents that control machines. For this heated vest, we use **one stitch pattern** to predict power draw and plan how much thread to buy.
 
 [![A thermal vest beside its fabric layers. A broken thread shuts off one chest heater.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d4b4fe1278273103c1cc9b0e7f30f0fe652a0fb2/profile/media/thermal-vest.webp)](https://isayahc.github.io/projects/thermal-vest.html)
 
@@ -18,15 +18,15 @@ We build open-source tools to design products, simulate production lines and tes
 
 **Could your shop get the same heat from a locally available yarn?** Our goal is for shops with different equipment and suppliers to pass the same performance test. [Help us compare the simulation with a real sample](https://www.linkedin.com/in/isayahc/).
 
-## Can the robots finish the shelter?
+## Can 74 parameters land a rocket?
 
-[![Red robots block a lane with two crates. At 300 mm Blue holds. At 395 mm Blue clears the way and three builders unfold and anchor a shelter.](https://raw.githubusercontent.com/Mapped-Assembly/.github/32914d9c116d6ea818e47023d44abde03616b9d8/profile/media/robot-teams.webp)](https://github.com/Mapped-Assembly/.github/blob/32914d9c116d6ea818e47023d44abde03616b9d8/profile/robot-teams.html)
+[![A gust knocks the MA–08 rocket off course. The neural pilot steers back onto the ship. The gold outline follows the original commands and misses the pad.](https://raw.githubusercontent.com/Mapped-Assembly/.github/931e807dce080306b243ede4f0d0ee1a51797337/profile/media/ma08.webp)](https://github.com/Mapped-Assembly/.github/raw/931e807dce080306b243ede4f0d0ee1a51797337/profile/ma08/MA-08.zip)
 
-Red pushes two crates into the gold builder’s path, about **360 mm** from Blue. With **300 mm** of sensor range, Blue misses both crates and the build stalls. At **395 mm**, Blue clears the lane. The builders unfold and anchor the shelter, then a jack tests the frame.
+A gust hits the MA–08 on its way down. The gold outline shows where the rocket goes if it follows the commands from a calm flight. The live pilot reads **six sensors** and adjusts thrust and steering **20 times a second**.
 
-In this [FormaRust experiment with embodied agents](https://github.com/Mapped-Assembly/FormaRust/tree/f6f4a1a0580b0371466d05b6222d65c99eb4f354/fixtures/teams#private-team-decisions-p18), Red and Blue each control two robots using the same [decision rules](https://github.com/Mapped-Assembly/FormaRust/blob/f6f4a1a0580b0371466d05b6222d65c99eb4f354/scripts/team_policy.py). Only Blue’s sensor range changes between runs.
+In [200 simulated gust trials](https://github.com/Mapped-Assembly/.github/tree/b414deef05ae367c54030a3b6f6cfc8fecee3a10/profile/ma08#reproduce-the-test), the tiny neural network landed **156 times**. The fixed plan landed **zero**. Both landed every time in calm air.
 
-[**Get the interactive replay**](https://github.com/Mapped-Assembly/.github/blob/32914d9c116d6ea818e47023d44abde03616b9d8/profile/robot-teams.html) · Choose **Download raw file**, open the HTML and select **Return trip** to see why Blue switches from pushing both crates to moving one at a time.
+[**Download the flight lab**](https://github.com/Mapped-Assembly/.github/raw/931e807dce080306b243ede4f0d0ee1a51797337/profile/ma08/MA-08.zip), unzip it and open **ma08.html**. Try **Late gust** to see the pilot miss, or press an arrow key to choose when the wind hits. The kit includes the FormaRust CAD model, STEP file and training code.
 
 ## Fly the CAD model
 
