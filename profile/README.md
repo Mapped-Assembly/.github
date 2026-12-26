@@ -1,36 +1,30 @@
 # Mapped Assembly
 
-**Open tools for designing hardware, understanding how it moves, and planning where it works.**
+We build open-source tools for machine design, physics simulation, and embodied AI.
 
-Mapped Assembly builds open-source software for the path from an idea to a physical system. Our projects connect agent-assisted hardware design, programmable CAD, spatial planning, and evidence-aware manufacturing workflows without hiding the underlying models or artifacts.
+[**FormaRust**](https://github.com/Mapped-Assembly/FormaRust) is our shared Rust runtime. It manages scene edits and runs MuJoCo simulations natively and [in the browser via WebAssembly](https://github.com/Mapped-Assembly/FormaRust/blob/main/docs/browser-runtime.md).
 
-## Projects
+[![Exploded view of OpenCAD’s M90 brushless motor showing the shaft, rotor, windings, and housing](https://raw.githubusercontent.com/Mapped-Assembly/OpenCAD/main/docs/m90/assets/M90.webp)](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.stl)
 
-| Project | What it does |
+**[View the M90 in 3D](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.stl)** · [Python source](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/motor.py) · [STEP file](https://github.com/Mapped-Assembly/OpenCAD/blob/main/docs/m90/cad/M90.step?raw=true)
+
+## Try an experiment
+
+- **Design a part offline.** [Build Forma Studio from `dev`](https://github.com/Mapped-Assembly/FormaRust/blob/dev/docs/studio.md#build-the-html-from-dev). Open the standalone HTML file, change the bore of a V pulley in the part library, and export it as STEP. No AI model is required.
+- **Test a robot’s grip.** In the [SO-101 simulation](https://github.com/Mapped-Assembly/OpenIndustries/tree/main/benchmarks/native-render/so101), a scripted controller picks up a can and sets it in a tray. With contact disabled on both finger pads, the simulation reports a failed grasp at 3.5 seconds.
+- **Test how an agent adapts.** The [three-machine benchmark](https://github.com/Mapped-Assembly/FormaRust/tree/main/fixtures/e2e) remaps the controls before the third job. The agent completed all 45 simulated jobs across [nine sessions](https://github.com/Mapped-Assembly/FormaRust/blob/main/fixtures/e2e/results.csv). Native replay verified 248 commands.
+
+## Repositories
+
+| Project | What you can do |
 | --- | --- |
-| [OpenForma](https://github.com/Mapped-Assembly/forma-oss) | Turns design requirements into inspectable CAD, wiring, bills of materials, and assembly instructions. |
-| [OpenCAD](https://github.com/Mapped-Assembly/Open-CAD) | Provides a modular toolkit for parametric, programmable, and agent-assisted CAD. |
-| [OpenIndustries](https://github.com/Mapped-Assembly/Open-Industries) | Places hardware in a browser-based 3D workspace for layout, motion, and workflow review. |
+| [FormaRust](https://github.com/Mapped-Assembly/FormaRust) | Check joint limits and contact during motion. On `dev`, [resume a paused simulation offline](https://github.com/Mapped-Assembly/FormaRust/blob/dev/scripts/html/README.md#resume-a-native-dwell-offline-166). |
+| [OpenForma](https://github.com/Mapped-Assembly/OpenForma) | Turn a design brief into CAD, wiring diagrams, a bill of materials, and assembly instructions. |
+| [OpenCAD](https://github.com/Mapped-Assembly/OpenCAD) | Write parametric models in Python and export parts and assemblies. |
+| [OpenIndustries](https://github.com/Mapped-Assembly/OpenIndustries) | Lay out a workshop in 3D and inspect machine motion in the browser. |
 
+## Contribute
 
-## How the pieces fit
+A failed export or a robot grasp that looks wrong makes a useful test case. Open an issue in the relevant repository with a minimal example, the expected result, and what happened. Documentation fixes and focused pull requests are welcome.
 
-```text
-requirements -> structured design -> CAD artifacts -> spatial review -> validated operation
-                    Forma             OpenCAD       OpenIndustries     CleanRoomOS
-```
-
-Each layer is useful on its own. Together, they explore a more open engineering stack in which agents propose work, deterministic tools build and validate artifacts, and people retain control over consequential decisions.
-
-## What we value
-
-- **Inspectable artifacts:** designs should be exportable, reviewable, and useful outside a single application.
-- **Deterministic boundaries:** agents assist with intent and iteration; typed contracts and validators protect critical facts.
-- **Human authority:** simulation, generation, and automated checks support engineering judgment rather than replace it.
-- **Open interfaces:** local workflows, documented formats, CLIs, and MCP tools make projects easier to extend and combine.
-
-## Build with us
-
-The projects are early and evolving. Start with the README and contribution guide in the repository that interests you, try a workflow, or open an issue with a concrete use case. Bug reports, reproducible examples, documentation improvements, and focused pull requests are welcome.
-
-> Generated designs, simulations, and research outputs require independent engineering or scientific review before real-world use.
+Generated designs and simulations need independent engineering review before real-world use.
