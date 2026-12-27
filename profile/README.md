@@ -1,35 +1,43 @@
 # Mapped Assembly
 
-**You can download a design. You can’t download the factory that made it.**
+**[FormaRust](https://github.com/Mapped-Assembly/FormaRust) brings CAD, physics and embodied AI into one open-source engine.**
 
-One discontinued part can stop a production line. A shop across town might be able to build a substitute. How do you find out before spending weeks on tooling and prototypes?
+We fit a 22-part rocket, a moving ship, a neural pilot and the physics engine into **one 5.3 MB HTML file**. Open it offline and try to knock the rocket off course.
 
-Mapped Assembly builds open-source engineering software to help people make and repair machines with the tools, materials, and skills available locally.
+[![A gust knocks the MA–08 off course. The pilot steers back to the moving ship and settles on four feet. The gold outline misses the pad.](https://raw.githubusercontent.com/Mapped-Assembly/.github/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/media/ma08.webp)](https://github.com/Mapped-Assembly/.github/raw/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/ma08/MA-08.zip)
 
-Our goal is to start with the job and work backward from the forces, motion, and precision it requires. Two shops with different equipment and budgets should be able to **pass the same performance test with different bills of materials.**
+[**Download the flight lab**](https://github.com/Mapped-Assembly/.github/raw/6fb5a0f8f2baf5863fecc840c21dc06f0c22f63b/profile/ma08/MA-08.zip) · [See the 200 trials](https://github.com/Mapped-Assembly/.github/tree/3f49330a8ec4f285fb58757d067fd619dbe24c1e/profile/ma08#reproduce-the-test) · [Explore FormaRust](https://github.com/Mapped-Assembly/FormaRust/tree/dev)
 
-## From a single part to a full shift
+The pilot has **74 learned parameters** and adjusts thrust and steering 20 times a second. The gold outline follows a fixed plan through the same gust.
 
-[![Exploded view of the PR4 radial piston pump with the three piston assemblies around the orange eccentric, the mounting flange and the keyed shaft](https://raw.githubusercontent.com/Mapped-Assembly/.github/main/profile/pr4-exploded.webp)](https://github.com/Mapped-Assembly/.github/blob/main/profile/case-studies.md)
+A landing counts only when all four feet settle on deck. The pilot landed **136 times in 200 trials**. The fixed plan landed **zero**. Switch to **Late gust** to see the pilot fail the tilt check.
 
-**Can a replacement pump keep up?** Two pumps share a mounting pattern. In our example, a [hydraulic clamp](https://github.com/Mapped-Assembly/.github/blob/main/profile/case-studies.md) has five seconds to close. At 1,450 rpm, one pump needs **4.14 seconds**. The smaller one needs **6.57 seconds** even with zero losses. We can rule it out before placing an order.
+## The bridge looks level. Then six tonnes roll onto it.
 
-We rebuilt the smaller pump from the manufacturer’s drawing and [simulated all three pistons in FormaRust](https://github.com/Mapped-Assembly/FormaRust/blob/ae36bb7121b896c8619bb5bb7685e7aa9f1c5679/docs/pr4.md#reproduce). The times come from catalog displacement and an assumed clamp stroke. [Download the comparison and change the stroke](https://github.com/Mapped-Assembly/.github/raw/refs/heads/main/profile/compare.html).
+[![With only the far side supported, a rescue truck gets stuck as the near half of a drawbridge tips down. With all four supports in place, the same truck drives across.](https://raw.githubusercontent.com/Mapped-Assembly/.github/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/media/crossing.webp)](https://github.com/Mapped-Assembly/.github/raw/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing/MA-09-Crossing.zip)
 
-**Can an AI operator recover when a control changes?** In [nine runs across three simulated machines](https://github.com/Mapped-Assembly/FormaRust/tree/main/fixtures/e2e), we reassigned a control without warning before the third job. The agent finished **45 of 45 jobs** on those layouts. We verified all 248 commands by replaying them.
+Leave the entry supports retracted. **A two-tonne truck gets across. A six-tonne truck gets stuck.** Under the heavier truck, the near half of the bridge drops until the front wheels face a 1.5-metre step.
 
-**What happens if the 11 a.m. delivery never arrives?** Our [OpenIndustries field lab simulation](https://github.com/Mapped-Assembly/.github/blob/main/profile/field-lab.md) finishes **12 of 24 jobs**. Extra kits and tips get it to 18, when water becomes the bottleneck. Add 2.5 liters to that stock and the lab finishes all 24.
+Engage all four supports and the same six-tonne truck crosses in **11.43 seconds**. FormaRust drives the wheels and checks that all four tires carry weight on the far road. MuJoCo computes the contacts at 240 Hz.
 
-## Why this work is open
+[**Download the crossing lab**](https://github.com/Mapped-Assembly/.github/raw/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing/MA-09-Crossing.zip) · [See all nine test results](https://github.com/Mapped-Assembly/.github/tree/d0b3d518e3aaa3e2ed8a121d94eb20b0cd1b8ee9/profile/crossing#try-the-crossing)
 
-If one shop discovers why a substitute fails, the next shop should be able to learn from it. Open models let a machinist challenge a tolerance, a researcher replace an assumption with a measurement, and a developer turn that finding into a repeatable test.
+## Is the heater broken, or is it the tester?
 
-That knowledge can guide investment, too. If several shops can make a part but none can verify its tolerances, a shared inspection lab could let them fill orders they currently turn away.
+[![Follow insert T03 from the fabric roll through braid placement, terminal bonding and a two-probe test. The gripper separates it from seven good inserts.](https://raw.githubusercontent.com/Mapped-Assembly/.github/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/media/textile.webp)](https://github.com/Mapped-Assembly/.github/raw/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/textile/T01-Heater.zip)
 
-## Work with us
+Follow **T03**. The line cuts the fabric, bonds **853.92 mm** of conductive braid and presses a terminal onto each end. Both probes make contact, but no current flows. The gripper puts T03 in the red tray. **Seven heaters pass. One is quarantined.**
 
-- **Shops and labs** — [Propose a public test case](https://github.com/Mapped-Assembly/.github/issues/new?title=Manufacturing%20challenge%20%E2%80%94%20&body=Please%20share%20only%20information%20suitable%20for%20a%20public%20issue.%0A%0A**What%20does%20the%20machine%20need%20to%20do%3F**%0A%0A**What%20part%2C%20material%2C%20tool%2C%20or%20process%20is%20unavailable%3F**%0A%0A**What%20can%20you%20source%20or%20make%20locally%3F**%0A%0A**What%20result%20would%20count%20as%20success%3F**%0AInclude%20units%20and%20any%20measured%20baseline%2C%20if%20available.%0A). Tell us what’s unavailable, what you have on hand, and what a substitute must do.
-- **Partners** — [Talk with Isayah](https://www.linkedin.com/in/isayahc/) about testing a prediction against real equipment. [Could a better bearing help a machine make its next batch of bearings more precisely?](https://github.com/Mapped-Assembly/FormaRust/issues/235)
-- **Contributors** — [Document a recycling machine](https://github.com/Mapped-Assembly/FormaRust/issues/200) or [help design a robotic repair test](https://github.com/Mapped-Assembly/FormaRust/issues/247).
+Now raise the right probe by **4 mm** on an intact heater. FormaRust holds the line because the probe missed its terminal. Reseat it and run the test again. **7.90 Ω. All eight pass.**
 
-[OpenForma](https://github.com/Mapped-Assembly/OpenForma) · [OpenCAD](https://github.com/Mapped-Assembly/OpenCAD) · [FormaRust](https://github.com/Mapped-Assembly/FormaRust) · [OpenIndustries](https://github.com/Mapped-Assembly/OpenIndustries)
+[**Download the heater lab**](https://github.com/Mapped-Assembly/.github/raw/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/textile/T01-Heater.zip) · [Inspect the production steps](https://github.com/Mapped-Assembly/.github/tree/7bcf01667fa43cf781ac3ed1039bd214f277386f/profile/textile#what-each-operation-must-prove) · [Try the heated vest](https://isayahc.github.io/projects/thermal-vest.html)
+
+_All three labs run offline. Unzip each download and open the HTML file._
+
+## Build with FormaRust
+
+In [Forma Studio](https://github.com/Mapped-Assembly/FormaRust/blob/dev/docs/studio.md#standalone-browser-edition), describe a machine to a local model, edit the CAD and run a MuJoCo simulation in your browser. [Change a dimension and rerun the test](https://github.com/Mapped-Assembly/FormaRust/blob/dev/docs/workbench.md#edit-a-generated-machine-and-rerun-it).
+
+Our goal is for two shops with different tools and suppliers to build machines that pass the same performance test. **What would you build locally if you could test it first?**
+
+[Bring us a real manufacturing problem](https://github.com/Mapped-Assembly/.github/issues/new?title=Manufacturing%20challenge%20%E2%80%94%20&body=Please%20share%20only%20information%20suitable%20for%20a%20public%20issue.%0A%0A**What%20does%20the%20machine%20need%20to%20do%3F**%0A%0A**What%20part%2C%20material%2C%20tool%2C%20or%20process%20is%20unavailable%3F**%0A%0A**What%20can%20you%20source%20or%20make%20locally%3F**%0A%0A**What%20result%20would%20count%20as%20success%3F**%0AInclude%20units%20and%20any%20measured%20baseline%2C%20if%20available.%0A) · [Contribute to FormaRust](https://github.com/Mapped-Assembly/FormaRust/issues) · [Browse all projects](https://github.com/orgs/Mapped-Assembly/repositories)
